@@ -30,8 +30,8 @@ jobs:
         python train_fermentation.py
 
     - name: Verify weights header generation
-        # Check if the header was written successfully to the firmware directory
       run: |
+        # Check if the header was written successfully to the firmware directory
         if [ ! -f firmware/ZymoBrain_Weights.h ]; then
           echo "Error: ZymoBrain_Weights.h was not generated!"
           exit 1
