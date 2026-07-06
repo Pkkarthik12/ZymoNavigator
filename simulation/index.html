@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZymoNavigator | AI-Driven Fermentation Micro-Robotic Controller</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Chart.js for gorgeous analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="glass-bg"></div>
+    <div class="container">
+        <!-- Sidebar Navigation & Status -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo">
+                    <span class="icon">🧬</span>
+                    <span class="logo-text">Zymo<span>Navigator</span></span>
+                </div>
+                <div class="version">v1.0.0-Beta</div>
+            </div>
+
+            <!-- Connection Status Card -->
+            <div class="card status-card">
+                <div class="status-header">
+                    <h3>SYSTEM CONNECTIVITY</h3>
+                    <span class="status-badge connected pulse">ACTIVE</span>
+                </div>
+                <div class="device-info">
+                    <div class="info-row">
+                        <span class="label">Device:</span>
+                        <span class="val font-mono">ZymoNav-X1_003</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Signal (BLE):</span>
+                        <span class="val font-mono">-42 dBm (Excellent)</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Battery:</span>
+                        <span class="val font-mono battery-level">94%</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Active Cilia:</span>
+                        <span class="val font-mono">16/16 (OK)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Robot Control Panel -->
+            <div class="card control-card">
+                <h3>MANUAL PILOT & PAYLOAD</h3>
+                <div class="mode-selector">
+                    <button id="btn-mode-auto" class="mode-btn active">AUTO-NAV</button>
+                    <button id="btn-mode-manual" class="mode-btn">MANUAL</button>
+                </div>
+                
+                <div id="manual-controls" class="manual-pad disabled">
+                    <div class="direction-pad">
+                        <div></div>
+                        <button id="pad-up" class="pad-btn">▲</button>
+                        <div></div>
+                        <button id="pad-left" class="pad-btn">◀</button>
+                        <button id="pad-center" class="pad-btn">⌖</button>
+                        <button id="pad-right" class="pad-btn">▶</button>
+                        <div></div>
+                        <button id="pad-down" class="pad-btn">▼</button>
+                        <div></div>
+                    </div>
+                    <p class="help-text">Use keyboard W, A, S, D or arrow keys to steer when MANUAL mode is active.</p>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="btn-disperse-nutrients" class="action-btn secondary">
+                        <span class="btn-icon">🍬</span> Disperse Nutrients
+                    </button>
+                    <button id="btn-disperse-alkali" class="action-btn warning">
+                        <span class="btn-icon">💧</span> Adjust pH Buffer
+                    </button>
+                </div>
+            </div>
+
+            <!-- Edge AI Insights -->
+            <div class="card ai-card">
+                <div class="ai-header">
+                    <h3>EDGE AI PREDICTIONS</h3>
+                    <span class="ai-badge">ZymoBrain™</span>
+                </div>
+                <div class="prediction-stats">
+                    <div class="stat-box">
+                        <span class="stat-lbl">Fermentation Phase</span>
+                        <span id="phase-lbl" class="stat-val highlighting">LOG PHASE (ACTIVE)</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-lbl">Estimated Peak Time</span>
+                        <span id="peak-timer" class="stat-val font-mono">03h 42m 15s</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-lbl">Sourdough Action</span>
+                        <span id="action-lbl" class="stat-val warning-text">PREPARE FOR SHAPING</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Display / Simulation Panel -->
+        <main class="main-content">
+            <!-- Header HUD -->
+            <header class="hud-header">
+                <div class="hud-stat">
+                    <span class="label">TEMPERATURE</span>
+                    <span id="hud-temp" class="value font-mono">26.8°C</span>
+                </div>
+                <div class="hud-stat">
+                    <span class="label">pH LEVEL</span>
+                    <span id="hud-ph" class="value font-mono text-cyan">4.22</span>
+                </div>
+                <div class="hud-stat">
+                    <span class="label">ETHANOL</span>
+                    <span id="hud-ethanol" class="value font-mono text-purple">1.45%</span>
+                </div>
+                <div class="hud-stat">
+                    <span class="label">CO2 PRESSURE</span>
+                    <span id="hud-co2" class="value font-mono text-orange">1.82 atm</span>
+                </div>
+            </header>
+
+            <!-- Simulator Canvas Area -->
+            <div class="card simulation-card">
+                <div class="card-header">
+                    <h2>MICRO-BIOME TELEMETRY & VISUALIZATION</h2>
+                    <div class="sim-controls">
+                        <span class="lbl">Media:</span>
+                        <select id="select-medium" class="glass-select">
+                            <option value="sourdough">Sourdough Dough Starter (High Viscosity)</option>
+                            <option value="kombucha">Kombucha Fermentation (Low Viscosity)</option>
+                            <option value="yeast-beer">Craft Beer Wort (High Sugar)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="canvas-container">
+                    <canvas id="simCanvas"></canvas>
+                    <div class="canvas-overlay">
+                        <div class="hud-reticle"></div>
+                        <div class="telemetry-hud">
+                            <div>DEPTH: <span id="hud-depth" class="font-mono">4.2 cm</span></div>
+                            <div>VELOCITY: <span id="hud-speed" class="font-mono">1.2 mm/s</span></div>
+                            <div>CILIA FREQ: <span id="hud-cilia" class="font-mono">12.5 Hz</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts and Real-time Logs -->
+            <div class="grid-layout">
+                <!-- Analytics Chart -->
+                <div class="card chart-card">
+                    <h3>FERMENTATION CURVE TRENDS</h3>
+                    <div class="chart-container">
+                        <canvas id="telemetryChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Log Panel -->
+                <div class="card log-card">
+                    <h3>MICRO-BOT TRANSACTION LOG</h3>
+                    <div id="log-list" class="log-messages font-mono">
+                        <div class="log-item info">[18:30:00] System initialized. ZymoNavigator BLE connected.</div>
+                        <div class="log-item info">[18:30:02] Self-test complete: Cilia grid calibrated, micro-dispenser primed.</div>
+                        <div class="log-item warning">[18:30:05] Sourdough medium selected. Adjusting propulsion algorithm (high viscosity profile).</div>
+                        <div class="log-item success">[18:30:10] pH sensor baseline: 5.80. Temperature stabilized at 26.5°C.</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>

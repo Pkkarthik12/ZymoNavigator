@@ -1,0 +1,29 @@
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+.venv/
+env/
+venv/
+
+# Build and IDE Files
+.vscode/
+.idea/
+*.suo
+*.user
+*.userosc
+*.sln
+*.proj
+*.tmp
+
+# Compilation outputs
+*.o
+*.a
+*.so
+*.hex
+*.elf
+*.bin
+build/
+bin/
+out/
